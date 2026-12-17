@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  bookme-app:
+    image: php:8.2-apache
+    container_name: bookme-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html/
+    environment:
+      - DB_HOST=bookme-db
+      - DB_NAME=bookme
+      - DB_USER=bookme
+      - DB_PASS=bookme123
+    depends_on:
+      - bookme-db
+    restart: always
+    command: >
+      bash -c "docker-php-ext-install pdo_mysql mysqli mbstring curl &&
+               a2enmod rewrite &&
+               apache2-foreground"
+
+  bookme-db:
+    image: mysql:8.0
+    container_name: bookme-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root123
+      - MYSQL_DATABASE=bookme
+      - MYSQL_USER=bookme
+      - MYSQL_PASSWORD=bookme123
+    volumes:
+      - bookme-db-data:/var/lib/mysql
+      - ./config/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: always
+
+volumes:
+  bookme-db-data:

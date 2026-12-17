@@ -1,0 +1,5 @@
+{
+    "name": "bookme/landing-platform",
+    "require": {},
+    "autoload": {"psr-4": {"BookMe\\": "src/"}}
+}

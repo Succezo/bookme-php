@@ -1,0 +1,343 @@
+<?php
+/**
+ * BookMe - 20 Industry Themes
+ */
+
+return array(
+    'general' => array(
+        'name' => 'General Business',
+        'slug' => 'general',
+        'icon' => 'fa-briefcase',
+        'color' => '#3b82f6',
+        'gradient' => 'linear-gradient(135deg,#3b82f6,#3b82f6ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Welcome to Our Business','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            array('type'=>'features','content'=>array('title'=>'What We Offer','item1'=>'Quality Service','item2'=>'Expert Team','item3'=>'Fast Delivery','item4'=>'24/7 Support','item5'=>'Best Pricing','item6'=>'Satisfaction')),
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Consultation','duration'=>30,'price'=>50),
+        ),
+    ),
+    'healthcare' => array(
+        'name' => 'Healthcare & Medical',
+        'slug' => 'healthcare',
+        'icon' => 'fa-heartbeat',
+        'color' => '#0891b2',
+        'gradient' => 'linear-gradient(135deg,#0891b2,#0891b2ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Your Health, Our Priority','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Expert Doctors',item2:'24/7 Emergency',item3:'Modern Equipment',item4:'Insurance Accepted',item5:'Online Booking',item6:'Lab Diagnostics'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Consultation','duration'=>30,'price'=>50),
+            array('name'=>'Specialist','duration'=>45,'price'=>100),
+        ),
+    ),
+    'salon-spa' => array(
+        'name' => 'Salon & Spa',
+        'slug' => 'salon-spa',
+        'icon' => 'fa-spa',
+        'color' => '#ec4899',
+        'gradient' => 'linear-gradient(135deg,#ec4899,#ec4899ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Beauty & Wellness Redefined','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Hair Styling',item2:'Skincare',item3:'Massage Therapy',item4:'Nail Art',item5:'Bridal Package',item6:'Anti-Aging'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Haircut & Blowout','duration'=>45,'price'=>45),
+            array('name'=>'Spa Massage','duration'=>60,'price'=>95),
+        ),
+    ),
+    'fitness' => array(
+        'name' => 'Fitness & Gym',
+        'slug' => 'fitness',
+        'icon' => 'fa-dumbbell',
+        'color' => '#f97316',
+        'gradient' => 'linear-gradient(135deg,#f97316,#f97316ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Transform Your Body','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Personal Training',item2:'Group Classes',item3:'Yoga & Pilates',item4:'Nutrition Plans',item5:'24/7 Access',item6:'Sauna & Pool'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Personal Training','duration'=>60,'price'=>65),
+            array('name'=>'Group Fitness','duration'=>45,'price'=>20),
+        ),
+    ),
+    'legal' => array(
+        'name' => 'Law Firm',
+        'slug' => 'legal',
+        'icon' => 'fa-balance-scale',
+        'color' => '#1e40af',
+        'gradient' => 'linear-gradient(135deg,#1e40af,#1e40afff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Justice. Integrity. Results.','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Family Law',item2:'Criminal Defense',item3:'Corporate Law',item4:'Real Estate',item5:'Immigration',item6:'Personal Injury'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Free Consultation','duration'=>30,'price'=>0),
+            array('name'=>'Case Review','duration'=>60,'price'=>150),
+        ),
+    ),
+    'restaurant' => array(
+        'name' => 'Restaurant & Food',
+        'slug' => 'restaurant',
+        'icon' => 'fa-utensils',
+        'color' => '#dc2626',
+        'gradient' => 'linear-gradient(135deg,#dc2626,#dc2626ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'A Taste of Excellence','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Fresh Ingredients',item2:'Expert Chefs',item3:'Craft Cocktails',item4:'Live Music',item5:'Private Dining',item6:'Outdoor Seating'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Table for 2','duration'=>90,'price'=>0),
+            array('name'=>'Private Dining','duration'=>180,'price'=>200),
+        ),
+    ),
+    'education' => array(
+        'name' => 'Education',
+        'slug' => 'education',
+        'icon' => 'fa-graduation-cap',
+        'color' => '#7c3aed',
+        'gradient' => 'linear-gradient(135deg,#7c3aed,#7c3aedff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Unlock Your Potential','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Math & Science',item2:'Language Learning',item3:'Test Prep',item4:'Music Lessons',item5:'Coding Bootcamp',item6:'Art & Design'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Tutoring (1hr)','duration'=>60,'price'=>35),
+            array('name'=>'SAT Prep','duration'=>90,'price'=>50),
+        ),
+    ),
+    'events' => array(
+        'name' => 'Events & Wedding',
+        'slug' => 'events',
+        'icon' => 'fa-glass-cheers',
+        'color' => '#d946ef',
+        'gradient' => 'linear-gradient(135deg,#d946ef,#d946efff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Creating Unforgettable Moments','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Wedding Planning',item2:'Corporate Events',item3:'Birthday Parties',item4:'Venue Sourcing',item5:'Catering',item6:'Photo & Video'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Consultation','duration'=>60,'price'=>0),
+            array('name'=>'Coordination','duration'=>480,'price'=>1500),
+        ),
+    ),
+    'photography' => array(
+        'name' => 'Photography',
+        'slug' => 'photography',
+        'icon' => 'fa-camera-retro',
+        'color' => '#6366f1',
+        'gradient' => 'linear-gradient(135deg,#6366f1,#6366f1ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Capturing Life\'s Best Moments','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Wedding Photography',item2:'Portrait Sessions',item3:'Commercial Shoots',item4:'Event Coverage',item5:'Drone',item6:'Photo Editing'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Portrait Session','duration'=>60,'price'=>299),
+            array('name'=>'Wedding','duration'=>480,'price'=>2500),
+        ),
+    ),
+    'consulting' => array(
+        'name' => 'Consulting',
+        'slug' => 'consulting',
+        'icon' => 'fa-handshake',
+        'color' => '#0284c7',
+        'gradient' => 'linear-gradient(135deg,#0284c7,#0284c7ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Strategic Guidance for Growth','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Business Strategy',item2:'Leadership Coaching',item3:'Market Analysis',item4:'Optimization',item5:'Team Development',item6:'Digital Transformation'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Strategy Call','duration'=>30,'price'=>0),
+            array('name'=>'Review Session','duration'=>60,'price'=>150),
+        ),
+    ),
+    'auto-services' => array(
+        'name' => 'Auto Services',
+        'slug' => 'auto-services',
+        'icon' => 'fa-car',
+        'color' => '#2563eb',
+        'gradient' => 'linear-gradient(135deg,#2563eb,#2563ebff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Expert Auto Care','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Oil Change',item2:'Brake Repair',item3:'Diagnostics',item4:'AC Service',item5:'Tire Service',item6:'Transmission'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Oil Change','duration'=>30,'price'=>49),
+            array('name'=>'Brake Inspection','duration'=>45,'price'=>149),
+        ),
+    ),
+    'cleaning' => array(
+        'name' => 'Cleaning Services',
+        'slug' => 'cleaning',
+        'icon' => 'fa-broom',
+        'color' => '#0d9488',
+        'gradient' => 'linear-gradient(135deg,#0d9488,#0d9488ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Sparkling Clean, Every Time','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Home Cleaning',item2:'Office Cleaning',item3:'Deep Clean',item4:'Move-In/Out',item5:'Window Cleaning',item6:'Carpet Cleaning'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Regular Clean','duration'=>120,'price'=>80),
+            array('name'=>'Deep Clean','duration'=>240,'price'=>200),
+        ),
+    ),
+    'construction' => array(
+        'name' => 'Construction',
+        'slug' => 'construction',
+        'icon' => 'fa-hard-hat',
+        'color' => '#78716c',
+        'gradient' => 'linear-gradient(135deg,#78716c,#78716cff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Building Dreams into Reality','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'New Construction',item2:'Renovation',item3:'Kitchen',item4:'Bathroom',item5:'Roofing',item6:'Electrical'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Consultation','duration'=>60,'price'=>0),
+        ),
+    ),
+    'travel' => array(
+        'name' => 'Travel & Tourism',
+        'slug' => 'travel',
+        'icon' => 'fa-plane',
+        'color' => '#0891b2',
+        'gradient' => 'linear-gradient(135deg,#0891b2,#0891b2ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Your Adventure Awaits','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Beach Getaways',item2:'City Tours',item3:'Adventure Trips',item4:'Cultural Tours',item5:'Luxury Travel',item6:'Group Tours'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Travel Consultation','duration'=>30,'price'=>0),
+            array('name'=>'Trip Planning','duration'=>60,'price'=>100),
+        ),
+    ),
+    'ecommerce' => array(
+        'name' => 'E-Commerce',
+        'slug' => 'ecommerce',
+        'icon' => 'fa-store',
+        'color' => '#059669',
+        'gradient' => 'linear-gradient(135deg,#059669,#059669ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Shop the Best Products','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Free Shipping',item2:'Easy Returns',item3:'24/7 Support',item4:'Secure Payment',item5:'Quality',item6:'Loyalty Rewards'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+        ),
+    ),
+    'pet-care' => array(
+        'name' => 'Pet Care',
+        'slug' => 'pet-care',
+        'icon' => 'fa-paw',
+        'color' => '#ea580c',
+        'gradient' => 'linear-gradient(135deg,#ea580c,#ea580cff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Because They\'re Family','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Veterinary',item2:'Grooming',item3:'Boarding',item4:'Dog Walking',item5:'Training',item6:'Pet Supplies'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Vet Consultation','duration'=>30,'price'=>45),
+            array('name'=>'Grooming','duration'=>60,'price'=>55),
+        ),
+    ),
+    'photobooth' => array(
+        'name' => 'Photo Booth',
+        'slug' => 'photobooth',
+        'icon' => 'fa-camera',
+        'color' => '#db2777',
+        'gradient' => 'linear-gradient(135deg,#db2777,#db2777ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Make Every Event Memorable','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Classic Booth',item2:'360 Spin',item3:'Magic Mirror',item4:'Open Air',item5:'GIF Booth',item6:'Prints & Props'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Classic Booth 3hr','duration'=>180,'price'=>299),
+            array('name'=>'360 Spin','duration'=>180,'price'=>499),
+        ),
+    ),
+    'driving-school' => array(
+        'name' => 'Driving School',
+        'slug' => 'driving-school',
+        'icon' => 'fa-car-side',
+        'color' => '#ca8a04',
+        'gradient' => 'linear-gradient(135deg,#ca8a04,#ca8a04ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Learn to Drive with Confidence','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Certified',item2:'High Pass Rate',item3:'Flexible Hours',item4:'Modern Cars',item5:'Test Prep',item6:'Defensive Driving'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Beginner Lesson','duration'=>60,'price'=>50),
+            array('name'=>'Defensive Driving','duration'=>360,'price'=>199),
+        ),
+    ),
+    'dj-entertainment' => array(
+        'name' => 'DJ & Entertainment',
+        'slug' => 'dj-entertainment',
+        'icon' => 'fa-music',
+        'color' => '#7c3aed',
+        'gradient' => 'linear-gradient(135deg,#7c3aed,#7c3aedff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Turn Up the Volume','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Wedding DJ',item2:'Party DJ',item3:'Corporate',item4:'Festival',item5:'Karaoke',item6:'Sound & Light'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Party DJ 4hr','duration'=>240,'price'=>500),
+            array('name'=>'Wedding DJ 6hr','duration'=>360,'price'=>1500),
+        ),
+    ),
+    'coaching' => array(
+        'name' => 'Life & Career Coaching',
+        'slug' => 'coaching',
+        'icon' => 'fa-compass',
+        'color' => '#8b5cf6',
+        'gradient' => 'linear-gradient(135deg,#8b5cf6,#8b5cf6ff)\'',
+        'blocks' => array(
+            array('type'=>'hero','content'=>array('heading'=>'Transform Your Life','subtitle'=>'Professional services','buttonText'=>'Get Started','buttonLink'=>'#book')),
+            {type:'features',content:{{title:'What We Offer',item1:'Career Growth',item2:'Personal Dev',item3:'Leadership',item4:'Work-Life Balance',item5:'Goal Setting',item6:'Mindfulness'}},
+            array('type'=>'testimonial','content'=>array('text'=>'Outstanding service!','author'=>'Happy Customer','role'=>'Verified')),
+            array('type'=>'booking_form','content'=>array('heading'=>'Book an Appointment','submitText'=>'Book Now')),
+        ),
+        'services' => array(
+            array('name'=>'Discovery Call','duration'=>30,'price'=>0),
+            array('name'=>'Coaching','duration'=>60,'price'=>100),
+        ),
+    ),
+);
