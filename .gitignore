@@ -28,3 +28,11 @@ node_modules/
 *.key
 .test-data/
 backups/
+# Test output and local runtime data
+/test-results/
+/playwright-report/
+/coverage/
+/htmlcov/
+.coverage
+.coverage.*
+*.log

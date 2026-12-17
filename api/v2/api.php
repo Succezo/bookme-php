@@ -5,11 +5,12 @@ header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") { http_response_code(204); exit; }
 
-require_once __DIR__ . "/../includes/functions.php";
-require_once __DIR__ . "/../includes/security.php";
-require_once __DIR__ . "/../includes/landing.php";
-require_once __DIR__ . "/../includes/notifications.php";
-require_once __DIR__ . "/../includes/whatsapp.php";
+require_once __DIR__ . "/../../config/config.php";
+require_once __DIR__ . "/../../includes/functions.php";
+require_once __DIR__ . "/../../includes/security.php";
+require_once __DIR__ . "/../../includes/landing.php";
+require_once __DIR__ . "/../../includes/notifications.php";
+require_once __DIR__ . "/../../includes/whatsapp.php";
 
 $pdo = Database::getConnection();
 if (!$pdo) { http_response_code(503); echo json_encode(["error" => "Database error"]); exit; }
@@ -25,7 +26,11 @@ if (!empty($_SESSION["user_id"])) {
     $user = $stmt->fetch();
 }
 
-function json_response($d, $c = 200) { http_response_code($c); echo json_encode($d); exit; }
+// Administrative operations require an authenticated session.
+$publicBooking = $endpoint === "bookings" && in_array($action, ["create_booking", "submit-booking", "create"], true);
+if ($_SERVER["REQUEST_METHOD"] !== "POST") json_response(["error" => "POST required"], 405);
+if (stripos($_SERVER["CONTENT_TYPE"] ?? "", "application/json") !== 0) json_response(["error" => "JSON required"], 415);
+if (!$user && !$publicBooking) json_response(["error" => "Authentication required"], 401);
 
 try {
     if ($endpoint === "pages" || $endpoint === "landing_pages") {
@@ -115,58 +120,43 @@ try {
             json_response(["bookings" => $stmt->fetchAll(PDO::FETCH_ASSOC)]);
         }
         if ($action === "create_booking" || $action === "submit-booking" || $action === "create") {
-            $serviceId = sanitize($in["service_id"] ?? $in["service"] ?? "");
-            $date = sanitize($in["date"] ?? "");
-            $time = sanitize($in["time_slot"] ?? $in["time"] ?? "");
-            $name = sanitize($in["visitor_name"] ?? $in["name"] ?? "");
-            $email = sanitize($in["visitor_email"] ?? $in["email"] ?? "");
-            $phone = sanitize($in["visitor_phone"] ?? $in["phone"] ?? "");
-            $staffId = sanitize($in["staff_id"] ?? "");
-            $notes = sanitize($in["notes"] ?? "");
-            $pageId = sanitize($in["page_id"] ?? "default");
-            $adminId = $user["id"] ?? "00000000-0000-0000-0000-000000000000";
-            if (!$name || !$date || !$time) json_response(["error" => "Name, date and time are required"], 400);
-            // Check slot availability
-            $stmt = $pdo->prepare("SELECT id FROM bookings WHERE date = ? AND time_slot = ? AND status != 'cancelled'");
-            $stmt->execute([$date, $time]);
-            if ($stmt->fetch()) json_response(["error" => "This time slot is already booked"], 409);
-            // Get or create customer
-            $customerId = generate_token(16);
-            $pdo->prepare("INSERT INTO customers (id, admin_id, name, email, phone) VALUES (?, ?, ?, ?, ?)")->execute([$customerId, $adminId, $name, $email, $phone]);
-            // If staff not specified, get first available
-            if (!$staffId) {
-                $staffStmt = $pdo->query("SELECT id FROM staff WHERE is_active = 1 ORDER BY name LIMIT 1");
-                $s = $staffStmt->fetch();
-                if ($s) $staffId = $s["id"];
-                else $staffId = "";
+            $serviceId = (string) ($in["service_id"] ?? $in["service"] ?? "");
+            $date = (string) ($in["date"] ?? "");
+            $time = (string) ($in["time_slot"] ?? $in["time"] ?? "");
+            $name = trim((string) ($in["visitor_name"] ?? $in["name"] ?? ""));
+            $email = trim((string) ($in["visitor_email"] ?? $in["email"] ?? ""));
+            $phone = trim((string) ($in["visitor_phone"] ?? $in["phone"] ?? ""));
+            if (!$name || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $time)) {
+                json_response(["error" => "A name, valid date and time are required"], 400);
             }
-            // Create booking
-            $bookingId = generate_token(16);
+            $pdo->beginTransaction();
+            $stmt = $pdo->prepare("SELECT s.id, s.page_id, s.admin_id FROM services s JOIN pages p ON p.id = s.page_id WHERE s.id = ? AND s.is_active = 1 AND p.is_published = 1 AND p.deleted_at IS NULL FOR UPDATE");
+            $stmt->execute([$serviceId]);
+            $service = $stmt->fetch();
+            if (!$service || ($user && $service["admin_id"] !== $user["id"])) {
+                $pdo->rollBack();
+                json_response(["error" => "Service unavailable"], 404);
+            }
+            $adminId = $service["admin_id"];
+            $stmt = $pdo->prepare("SELECT id FROM staff WHERE admin_id = ? AND is_active = 1 ORDER BY name LIMIT 1 FOR UPDATE");
+            $stmt->execute([$adminId]);
+            $staff = $stmt->fetch();
+            if (!$staff) {
+                $pdo->rollBack();
+                json_response(["error" => "No staff available"], 409);
+            }
+            $stmt = $pdo->prepare("SELECT id FROM bookings WHERE staff_id = ? AND date = ? AND time_slot = ? AND status != 'cancelled'");
+            $stmt->execute([$staff["id"], $date, $time]);
+            if ($stmt->fetch()) {
+                $pdo->rollBack();
+                json_response(["error" => "This time slot is already booked"], 409);
+            }
+            $bookingId = generate_token(32);
             $manageToken = bin2hex(random_bytes(32));
-            $meetingId = generate_token(16);
-            $meetLink = "/meeting.php?m=" . $meetingId;
-            $stmt = $pdo->prepare("INSERT INTO bookings (id, page_id, service_id, staff_id, admin_id, date, time_slot, visitor_name, visitor_email, visitor_phone, notes, status, manage_token, meeting_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?)");
-            $stmt->execute([$bookingId, $pageId, $serviceId ?: "", $staffId, $adminId, $date, $time, $name, $email, $phone, $notes, $manageToken, $meetingId]);
-            // Create meeting record
-            $pdo->prepare("INSERT INTO meetings (id, booking_id, meet_type, meeting_url, status, scheduled_at) VALUES (?, ?, 'video_call', ?, 'scheduled', ?)")->execute([$meetingId, $bookingId, $meetLink, $date . " " . $time]);
-            // Send notifications
-            notify_booking_confirmed($pdo, $bookingId, $date, $time);
-            // Send WhatsApp
-            if (function_exists("send_whatsapp") && $phone) {
-                send_whatsapp($phone, "Hi $name! Your booking is confirmed for " . date("F j, Y", strtotime($date)) . " at $time. Join link: https://" . $_SERVER["HTTP_HOST"] . $meetLink . " Manage: https://" . $_SERVER["HTTP_HOST"] . "/manage.php?t=$manageToken");
-            }
-            // Send email confirmation
-            $siteName = get_setting('site_name', 'BookMe');
-            $subject = "Booking Confirmed - " . $siteName;
-            $body = "Hi $name,
-
-Your booking is confirmed:
-Date: $date
-Time: $time
-Manage: https://" . $_SERVER["HTTP_HOST"] . "/manage.php?t=$manageToken
-Join: https://" . $_SERVER["HTTP_HOST"] . $meetLink;
-            if (function_exists("send_email")) send_email($email, $subject, $body);
-            json_response(["success" => true, "booking_id" => $bookingId, "meeting_id" => $meetingId, "meet_link" => $meetLink, "manage_token" => $manageToken]);
+            $stmt = $pdo->prepare("INSERT INTO bookings (id, page_id, service_id, staff_id, admin_id, date, time_slot, visitor_name, visitor_email, visitor_phone, notes, status, manage_token) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?)");
+            $stmt->execute([$bookingId, $service["page_id"], $serviceId, $staff["id"], $adminId, $date, $time, $name, $email, $phone, (string) ($in["notes"] ?? ""), $manageToken]);
+            $pdo->commit();
+            json_response(["success" => true, "booking_id" => $bookingId, "manage_token" => $manageToken]);
         }
         if ($action === "cancel") {
             $id = sanitize($in["id"] ?? "");
@@ -496,35 +486,7 @@ Join: https://" . $_SERVER["HTTP_HOST"] . $meetLink;
 
     json_response(["error" => "Invalid endpoint or action", "endpoint" => $endpoint, "action" => $action], 400);
 } catch (PDOException $e) {
-    http_response_code(500);
-    echo json_encode(["error" => "Database error", "message" => $e->getMessage()]);
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    error_log("BookMe API database error: " . $e->getMessage());
+    json_response(["error" => "Database error"], 500);
 }
-        if ($action === "apply" && $_SERVER["REQUEST_METHOD"] === "POST") {
-            $body = $in;
-            $slug = preg_replace('/[^a-z0-9-]/', '', $body["slug"] ?? "");
-            $themes = require __DIR__ . "/../../data/themes.php";
-            if (!isset($themes[$slug])) { json_response(["error" => "Invalid theme"); break; }
-            $t = $themes[$slug];
-            $userId = $user["id"] ?? "";
-            try {
-                $pdo->beginTransaction();
-                $stmt = $pdo->prepare("SELECT value FROM settings WHERE key_name='active_industry' AND admin_id=?");
-                $stmt->execute([$userId]);
-                if ($stmt->fetch()) {
-                    $pdo->prepare("UPDATE settings SET value=? WHERE key_name='active_industry' AND admin_id=?")->execute([$slug, $userId]);
-                } else {
-                    $pdo->prepare("INSERT INTO settings (key_name, value, admin_id) VALUES ('active_industry',?,?)")->execute([$slug, $userId]);
-                }
-                foreach ($t["services"] ?? [] as $svc) {
-                    $sid = bin2hex(random_bytes(16));
-                    $pdo->prepare("INSERT INTO services (id, admin_id, name, duration, price, status, created_at) VALUES (?,?,?,?,?,1,NOW())")
-                        ->execute([$sid, $userId, $svc["name"], $svc["duration"], $svc["price"]]);
-                }
-                $pdo->commit();
-                json_response(["success" => true, "theme" => $t, "services_created" => count($t["services"] ?? [])]);
-            } catch (Exception $e) {
-                $pdo->rollBack();
-                json_response(["error" => "Failed: " . $e->getMessage()]);
-            }
-            break;
-        }

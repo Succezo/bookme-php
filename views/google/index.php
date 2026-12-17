@@ -48,12 +48,9 @@ include __DIR__ . '/../../templates/layout.php';
 </style>
 
 <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex items-center justify-between">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">Google Workspace</h1>
-            <p class="text-sm text-gray-500">Connect Gmail, Calendar, Drive, Meet & Google My Business</p>
-        </div>
-        <div class="flex gap-2">
-            <span class="text-sm text-gray-500">
-                <span class="status-dot <?= $settings['google_access_token'] ? 'online' : 'offline' 
+    <div class="bg-white rounded-xl border p-6">
+        <h1 class="text-2xl font-bold text-gray-800">Google Workspace</h1>
+        <p class="text-sm text-gray-500 mt-2">Integration status</p>
+        <p class="mt-4"><span class="status-dot <?= !empty($settings['google_access_token']) ? 'online' : 'offline' ?>"></span><?= !empty($settings['google_access_token']) ? 'Connected' : 'Not connected' ?></p>
+    </div>
+</div>

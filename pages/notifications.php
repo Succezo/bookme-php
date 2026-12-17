@@ -11,10 +11,11 @@ $uc = $unread->fetchColumn();
         <form method="post" action="/api/notifications.php"><input type="hidden" name="csrf_token" value="<?= csrf_token() ?>"><input type="hidden" name="action" value="mark_all_read"><button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-check-double"></i> Mark all read</button></form>
     </div>
     <div class="bg-white rounded-xl shadow-sm divide-y">
+        <?php $icons = ['booking'=>'calendar','chat'=>'comments','form'=>'envelope','contact'=>'user']; ?>
         <?php while($n = $notifs->fetch()): ?>
         <div class="p-4 flex items-start gap-3 <?= !$n['is_read'] ? 'bg-blue-50' : '' ?>">
             <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 <?= $n['is_read'] ? 'bg-gray-100 text-gray-500' : 'bg-blue-100 text-blue-600' ?>">
-                <i class="fas fa-<?= ['booking'=>'calendar','chat'=>'comments','form'=>'envelope','contact':'user'][$n['type']] ?? 'bell' ?>"></i>
+                <i class="fas fa-<?= e($icons[$n['type']] ?? 'bell') ?>"></i>
             </div>
             <div class="flex-1">
                 <div class="font-medium text-sm"><?= e($n['title']) ?></div>

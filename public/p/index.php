@@ -1,10 +1,11 @@
 <?php
-require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/landing.php';
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/landing.php';
 $slug = basename($_GET["slug"] ?? "");
 $pdo = Database::getConnection();
 $page = null;
-$stmt = $pdo->prepare("SELECT * FROM landing_pages WHERE slug = ? AND status = 'published' AND deleted_at IS NULL");
+$stmt = $pdo->prepare("SELECT * FROM landing_pages WHERE slug = ? AND status = 'published'");
 $stmt->execute([$slug]);
 $page = $stmt->fetch();
 if (!$page) {

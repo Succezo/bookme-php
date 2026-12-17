@@ -383,7 +383,7 @@ function render_block($type, $content, $styles = [], $services = [], $staff = []
             echo "</div></div><div id='wizard-content-area'>";
             echo "<div id='ws-0' class='ws'><div class='grid gap-3'>";
             foreach (array_slice($services, 0, 6) as $svc):
-                echo '<button type="button" onclick="wizSvc('' . htmlspecialchars($svc['id']) . '','' . htmlspecialchars($svc['name']) . '')" class="p-4 border-2 rounded-lg text-left hover:border-brand-500"><div class="font-medium text-sm">' . e($svc['name']) . '</div><div class="text-xs text-gray-500">$' . e($svc['price'] ?? 0) . '</div><div class="text-xs text-gray-400">' . e($svc['duration'] ?? '') . '</div></button>';
+                echo '<button type="button" onclick="wizSvc(' . htmlspecialchars(json_encode((string) $svc['id'], JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ',' . htmlspecialchars(json_encode((string) $svc['name'], JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ')" class="p-4 border-2 rounded-lg text-left hover:border-brand-500"><div class="font-medium text-sm">' . e($svc['name']) . '</div></button>';
             endforeach;
             echo "</div></div>";
             echo "<div id='ws-1' class='ws' style='display:none'><input type='date' id='wz-date' class='w-full mb-3 px-4 py-3 border rounded-lg'><select id='wz-time' class='w-full px-4 py-3 border rounded-lg'><option value=''>Select time</option>";
@@ -397,6 +397,7 @@ function render_block($type, $content, $styles = [], $services = [], $staff = []
             echo "</div>";
             echo "<div class='flex justify-between mt-4'><button type='button' onclick='wizPrev()' class='btn btn-secondary' id='wz-prev' style='display:none'>Back</button><button type='button' onclick='wizNext()' class='btn btn-primary ml-auto' id='wz-next'>Next</button></div>";
             echo "</div></div></section>";
+            render_booking_wizard_script();
             break;
 
         case 'chat_wizard':
@@ -505,6 +506,8 @@ function render_block($type, $content, $styles = [], $services = [], $staff = []
     }
 }
 
+function render_booking_wizard_script() {
+?>
 <script>
 // Booking Wizard
 let wizStep = 0, wizSvcData = null;
@@ -528,13 +531,33 @@ function wizNext() {
     var date = document.getElementById("wz-date").value, time = document.getElementById("wz-time").value;
     if (!wizSvcData || !date || !time) { alert("Please complete all fields"); return; }
     var name = document.getElementById("wz-name").value || "Guest", email = document.getElementById("wz-email").value, phone = document.getElementById("wz-phone").value;
-    document.getElementById("wz-summary").innerHTML = "<strong>Service:</strong> " + wizSvcData.service_name + "<br><strong>Date:</strong> " + date + "<br><strong>Time:</strong> " + time + "<br><strong>Name:</strong> " + name + (email?"<br><strong>Email:</strong> "+email:"") + (phone?"<br><strong>Phone:</strong> "+phone:"");
-    document.getElementById("wz-next").textContent = "Booking Confirmed!";
-    document.getElementById("wz-next").disabled = true;
-    fetch("/api/v2/api.php", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:"bookings", action:"create_booking", service_id:wizSvcData.service_id, customer_name:name, customer_email:email, customer_phone:phone, booking_date:date, start_time:time})});
+    var button = document.getElementById("wz-next");
+    button.textContent = "Submitting...";
+    button.disabled = true;
+    fetch("/api/v2/api.php", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({endpoint: "bookings", action: "create_booking", service_id: wizSvcData.service_id, name: name, email: email, phone: phone, date: date, time: time})
+    }).then(function(response) {
+      if (!response.ok) throw new Error("Booking could not be confirmed.");
+      return response.json();
+    }).then(function(result) {
+      if (result.error) throw new Error(result.error);
+      button.textContent = "Booking Confirmed!";
+    }).catch(function(error) {
+      button.textContent = "Confirm Booking";
+      button.disabled = false;
+      alert(error.message || "Booking could not be confirmed.");
+    });
     return;
   }
   if (wizStep === 2) { var n = document.getElementById("wz-name").value; if (!n) { alert("Please enter your name"); return; } }
+  if (wizStep === 1 && (!document.getElementById("wz-date").value || !document.getElementById("wz-time").value)) { alert("Select a date and time"); return; }
+  if (wizStep === 2) {
+    document.getElementById("wz-summary").textContent = [
+      wizSvcData.service_name, document.getElementById("wz-date").value,
+      document.getElementById("wz-time").value, document.getElementById("wz-name").value
+    ].join(" ? ");
+  }
   wizStep++;
   document.querySelectorAll("#booking-wizard-widget .ws").forEach(function(el){el.style.display="none"});
   document.getElementById("ws-"+wizStep).style.display = "block";
@@ -557,6 +580,8 @@ function chatAns(btn) {
   }
 }
 </script>
+<?php
+}
 function render_chat_widget($adminId, $settings = []) {
     $title = $settings['chatTitle'] ?? 'Chat with us';
     $wa = $settings['whatsapp'] ?? '';

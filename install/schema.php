@@ -2245,15 +2245,6 @@ $queries[] = "CREATE TABLE IF NOT EXISTS coupons_shop_usage (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
 // ============================================================
-//  Execute All Queries
-// ============================================================
-$errors = 0;
-foreach ($queries as $i => $sql) {
-    try {
-        $pdo->exec($sql);
-    } catch (Exception $e) {
-        // Some tables may already exist — that's fine
-// ============================================================
 //  INDUSTRY THEMES & TEMPLATES
 // ============================================================
 $queries[] = "CREATE TABLE IF NOT EXISTS themes (
@@ -2448,3 +2439,13 @@ $queries[] = "CREATE TABLE IF NOT EXISTS analytics_events (
 // ============================================================
 //  Execute All Queries
 // ============================================================
+
+// Execute the complete schema after all table definitions have been collected.
+$pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
+try {
+    foreach ($queries as $sql) {
+        $pdo->exec($sql);
+    }
+} finally {
+    $pdo->exec("SET FOREIGN_KEY_CHECKS = 1");
+}

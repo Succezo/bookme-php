@@ -39,19 +39,26 @@ include __DIR__ . '/../../templates/layout.php';
 </style>
 
 <div class="space-y-6">
-    <div class="flex items-center justify-between">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">Roles &amp; Permissions</h1>
-            <p class="text-sm text-gray-500">Create roles, assign permissions, manage staff access</p>
-        </div>
-        <button onclick="openCreateRoleModal()" class="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700">
-            <i class="fas fa-plus mr-1"></i> Create Role
-        </button>
-    </div>
 
-    <!-- Roles Grid -->
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Roles &amp; Permissions</h1>
+        <p class="text-sm text-gray-500">Review staff roles and their permissions.</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <?php foreach ($roles as $role):
-            $members = $rm->getRoleMembers($role['id']);
-            $isSystem = $role['is_system'];
-        
+        <?php foreach ($roles as $role): ?>
+        <div class="role-card <?= !empty($role['is_system']) ? 'system' : '' ?>">
+            <h2 class="font-semibold"><?= e($role['name']) ?></h2>
+            <div class="mt-3">
+                <?php foreach ($role['permissions'] ?? [] as $permission): ?>
+                <span class="permission-badge"><?= e($permission) ?></span>
+                <?php endforeach; ?>
+            </div>
+            <div class="mt-3 text-sm text-gray-500">
+                <?php foreach ($rm->getRoleMembers($role['id']) as $member): ?>
+                <span class="staff-tag"><?= e($member['name']) ?></span>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endforeach; ?>
+    </div>
+</div>

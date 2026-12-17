@@ -1,5 +1,4 @@
 <?php require_once __DIR__ . "/../includes/notifications/index.php";
-<?php
 class Billing {
     public static function createInvoice($pdo, $data, $userId) {
         $id = bin2hex(random_bytes(16));

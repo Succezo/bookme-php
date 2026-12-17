@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 // Load environment overrides if available
 if (file_exists(__DIR__ . '/env.php')) {
-    foreach (require __DIR__ . '/env.php as $k => $v) {
+    foreach (require __DIR__ . '/env.php' as $k => $v) {
         if (!empty($v)) {
             define(strtoupper((string) $k), $v);
         }
