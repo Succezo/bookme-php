@@ -36,3 +36,4 @@ backups/
 .coverage
 .coverage.*
 *.log
+/config/env.php

@@ -10,7 +10,7 @@ declare(strict_types=1);
 // Load environment overrides if available
 if (file_exists(__DIR__ . '/env.php')) {
     foreach (require __DIR__ . '/env.php' as $k => $v) {
-        if (!empty($v)) {
+        if ($v !== null && !defined(strtoupper((string) $k))) {
             define(strtoupper((string) $k), $v);
         }
     }
@@ -56,10 +56,10 @@ final class AppConfig
     public const CURRENCY    = '$';
 
     public const ROOT_PATH  = __DIR__ . '/..';
-    public const UPLOAD_PATH = ROOT_PATH . '/uploads';
-    public const BACKUP_PATH = ROOT_PATH . '/backups';
-    public const CACHE_PATH  = ROOT_PATH . '/cache';
-    public const DATA_PATH   = ROOT_PATH . '/data';
+    public const UPLOAD_PATH = self::ROOT_PATH . '/uploads';
+    public const BACKUP_PATH = self::ROOT_PATH . '/backups';
+    public const CACHE_PATH  = self::ROOT_PATH . '/cache';
+    public const DATA_PATH   = self::ROOT_PATH . '/data';
 
     public const ALLOWED_IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
     public const ALLOWED_DOC_TYPES   = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt'];
@@ -89,6 +89,10 @@ final class AppConfig
     {
         return str_starts_with(self::baseUrl(), 'https');
     }
+}
+
+foreach (['APP_NAME', 'APP_VERSION', 'ROOT_PATH', 'UPLOAD_PATH', 'CACHE_PATH', 'DATA_PATH', 'BACKUP_PATH'] as $key) {
+    if (!defined($key)) define($key, constant(AppConfig::class . '::' . $key));
 }
 
 // Ensure dirs exist
@@ -138,7 +142,7 @@ final class Database
             self::$instance = new PDO(
                 dsn: $dsn,
                 username: DB_USER,
-                passwd: DB_PASS,
+                password: DB_PASS,
                 options: [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -195,7 +199,7 @@ if (php_sapi_name() !== 'cli' && !headers_sent()) {
         'frame-src'       => 'https://meet.google.com https://*.zoom.us https://wa.me',
         'base-uri'        => "'self'",
         'form-action'     => "'self'",
-        'upgrade-insecure-requests',
+        'upgrade-insecure-requests' => '',
     ];
 
     header('Content-Security-Policy: ' . implode('; ', array_map(

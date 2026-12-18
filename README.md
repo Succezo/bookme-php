@@ -22,10 +22,10 @@ Requirements include PHP 8.3 or later, MySQL or MariaDB, and a PHP-enabled web s
 
 1. Deploy the files to a protected web-server directory.
 2. Create an empty database and a dedicated database user.
-3. Open `installer.php` on the server and follow the wizard.
+3. Restrict access to your own IP, then open `installer.php` over HTTPS and follow the wizard.
 4. Create the administrator account and configure business settings.
 
-Restrict access to installer endpoints after setup. Keep `config/db.php` and environment files private.
+Restrict access to installer endpoints after setup. Keep `config/env.php`, `config/db.php` and environment files private.
 
 ## Documentation
 
